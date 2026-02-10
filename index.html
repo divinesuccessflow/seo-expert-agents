@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEO Expert Agents | AI-Powered SEO Domination</title>
+    <meta name="description" content="8 AI agents trained on 3,000+ hours of top SEO experts. Get Ahrefs-level insights at a fraction of the cost.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #0a0a0a; color: #fff; line-height: 1.6; }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #0a0a0a 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%234f46e5' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+        .badge {
+            background: linear-gradient(90deg, #4f46e5, #7c3aed);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            display: inline-block;
+        }
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #fff 0%, #a5b4fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            max-width: 900px;
+        }
+        .hero p {
+            font-size: 1.25rem;
+            color: #9ca3af;
+            max-width: 600px;
+            margin-bottom: 2rem;
+        }
+        .cta-button {
+            background: linear-gradient(90deg, #4f46e5, #7c3aed);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.125rem;
+            display: inline-block;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 40px rgba(79, 70, 229, 0.3);
+        }
+        .hero-stats {
+            display: flex;
+            gap: 3rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .stat { text-align: center; }
+        .stat-number { font-size: 2.5rem; font-weight: 800; color: #4f46e5; }
+        .stat-label { color: #9ca3af; font-size: 0.875rem; }
+
+        /* Problem Section */
+        .section { padding: 5rem 2rem; max-width: 1200px; margin: 0 auto; }
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+        .section-subtitle {
+            text-align: center;
+            color: #9ca3af;
+            max-width: 600px;
+            margin: 0 auto 3rem;
+        }
+
+        /* Pain Points */
+        .pain-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        .pain-card {
+            background: #111;
+            border: 1px solid #222;
+            border-radius: 12px;
+            padding: 2rem;
+        }
+        .pain-card h3 { color: #ef4444; margin-bottom: 0.5rem; }
+        .pain-card p { color: #9ca3af; }
+
+        /* Agents Section */
+        .agents-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        .agent-card {
+            background: linear-gradient(135deg, #111 0%, #1a1a2e 100%);
+            border: 1px solid #333;
+            border-radius: 16px;
+            padding: 2rem;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+        .agent-card:hover {
+            transform: translateY(-5px);
+            border-color: #4f46e5;
+        }
+        .agent-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        .agent-card h3 { margin-bottom: 0.5rem; }
+        .agent-card p { color: #9ca3af; font-size: 0.9rem; }
+        .agent-source { color: #4f46e5; font-size: 0.8rem; margin-top: 1rem; }
+
+        /* Pricing Section */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .pricing-card {
+            background: #111;
+            border: 1px solid #333;
+            border-radius: 16px;
+            padding: 2.5rem;
+            text-align: center;
+        }
+        .pricing-card.featured {
+            border-color: #4f46e5;
+            position: relative;
+        }
+        .pricing-card.featured::before {
+            content: 'MOST POPULAR';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(90deg, #4f46e5, #7c3aed);
+            padding: 0.25rem 1rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .pricing-name { color: #9ca3af; margin-bottom: 0.5rem; }
+        .pricing-price { font-size: 3rem; font-weight: 800; margin-bottom: 1rem; }
+        .pricing-price span { font-size: 1rem; color: #9ca3af; }
+        .pricing-features { list-style: none; text-align: left; margin: 2rem 0; }
+        .pricing-features li {
+            padding: 0.5rem 0;
+            color: #9ca3af;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .pricing-features li::before { content: '✓'; color: #4f46e5; font-weight: bold; }
+
+        /* Testimonials */
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        .testimonial-card {
+            background: #111;
+            border: 1px solid #222;
+            border-radius: 12px;
+            padding: 2rem;
+        }
+        .testimonial-text { font-style: italic; color: #d1d5db; margin-bottom: 1rem; }
+        .testimonial-author { color: #9ca3af; font-size: 0.875rem; }
+
+        /* FAQ */
+        .faq-item {
+            background: #111;
+            border: 1px solid #222;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            padding: 1.5rem;
+        }
+        .faq-question { font-weight: 600; margin-bottom: 0.5rem; }
+        .faq-answer { color: #9ca3af; }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            padding: 5rem 2rem;
+            text-align: center;
+            border-radius: 24px;
+            margin: 3rem 2rem;
+        }
+        .cta-section h2 { font-size: 2.5rem; margin-bottom: 1rem; }
+        .cta-section p { max-width: 500px; margin: 0 auto 2rem; opacity: 0.9; }
+        .cta-button-white {
+            background: white;
+            color: #4f46e5;
+            padding: 1rem 2.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            color: #6b7280;
+            border-top: 1px solid #222;
+        }
+
+        @media (max-width: 768px) {
+            .hero-stats { gap: 1.5rem; }
+            .stat-number { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <span class="badge">🔍 8 AI SEO Experts • 3,000+ Hours of Training</span>
+        <h1>Rank #1 on Google Without Hiring an Agency</h1>
+        <p>AI agents trained on Ahrefs, Neil Patel, Brian Dean, and more. Get expert-level SEO strategies in seconds, not weeks.</p>
+        <a href="#pricing" class="cta-button">Get SEO Expert Agents →</a>
+        <div class="hero-stats">
+            <div class="stat">
+                <div class="stat-number">3,000+</div>
+                <div class="stat-label">Videos Analyzed</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">15</div>
+                <div class="stat-label">Top SEO Experts</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">8</div>
+                <div class="stat-label">Specialized Agents</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="section">
+        <h2 class="section-title">SEO is Hard. We Made It Easy.</h2>
+        <p class="section-subtitle">Stop struggling with these common SEO problems:</p>
+        <div class="pain-grid">
+            <div class="pain-card">
+                <h3>❌ Agencies charge $3-10K/month</h3>
+                <p>And most just run the same playbook without real expertise.</p>
+            </div>
+            <div class="pain-card">
+                <h3>❌ Tools overwhelm with data</h3>
+                <p>Ahrefs, SEMrush, Moz... but what do you actually DO with it?</p>
+            </div>
+            <div class="pain-card">
+                <h3>❌ Algorithms keep changing</h3>
+                <p>What worked last year might hurt you today.</p>
+            </div>
+            <div class="pain-card">
+                <h3>❌ Takes months to see results</h3>
+                <p>Only to find out you were doing it wrong the whole time.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Agents Section -->
+    <section class="section">
+        <h2 class="section-title">Meet Your SEO Expert Team</h2>
+        <p class="section-subtitle">8 specialized AI agents, each a master of their domain:</p>
+        <div class="agents-grid">
+            <div class="agent-card">
+                <div class="agent-icon">🔧</div>
+                <h3>Technical SEO Master</h3>
+                <p>Site audits, Core Web Vitals, schema markup, crawl optimization.</p>
+                <div class="agent-source">Trained on: Ahrefs + Moz</div>
+            </div>
+            <div class="agent-card">
+                <div class="agent-icon">🔗</div>
+                <h3>Link Building Strategist</h3>
+                <p>Skyscraper technique, guest posts, HARO, digital PR campaigns.</p>
+                <div class="agent-source">Trained on: Brian Dean + Matt Diggity</div>
+            </div>
+            <div class="agent-card">
+                <div class="agent-icon">📝</div>
+                <h3>Content SEO Architect</h3>
+                <p>Topical authority, content clusters, search intent matching.</p>
+                <div class="agent-source">Trained on: Income School + Surfer</div>
+            </div>
+            <div class="agent-card">
+                <div class="agent-icon">🎯</div>
+                <h3>Keyword Researcher</h3>
+                <p>KD analysis, long-tail opportunities, competitor gaps.</p>
+                <div class="agent-source">Trained on: Ahrefs + SEMrush</div>
+            </div>
+            <div class="agent-card">
+                <div class="agent-icon">📍</div>
+                <h3>Local SEO Expert</h3>
+                <p>Google Business Profile, citations, reviews, local rankings.</p>
+                <div class="agent-source">Trained on: Craig Campbell</div>
+            </div>
+            <div class="agent-card">
+                <div class="agent-icon">🛒</div>
+                <h3>E-commerce SEO</h3>
+                <p>Product pages, category structure, schema, marketplace SEO.</p>
+                <div class="agent-source">Trained on: Ranking Academy</div>
+            </div>
+            <div class="agent-card">
+                <div class="agent-icon">🤖</div>
+                <h3>AI SEO Innovator</h3>
+                <p>Programmatic SEO, automated content, AI-powered scaling.</p>
+                <div class="agent-source">Trained on: Jacky Chou</div>
+            </div>
+            <div class="agent-card">
+                <div class="agent-icon">📊</div>
+                <h3>SEO Analyst</h3>
+                <p>Traffic analysis, ROI tracking, ranking reports, forecasting.</p>
+                <div class="agent-source">Trained on: Neil Patel</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="section" id="pricing">
+        <h2 class="section-title">Simple, Transparent Pricing</h2>
+        <p class="section-subtitle">Choose the plan that fits your needs:</p>
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <div class="pricing-name">Starter</div>
+                <div class="pricing-price">$297<span>/one-time</span></div>
+                <ul class="pricing-features">
+                    <li>Keyword Strategy Agent</li>
+                    <li>50 keyword opportunities</li>
+                    <li>Content brief templates</li>
+                    <li>7-day email support</li>
+                </ul>
+                <a href="#" class="cta-button" style="width: 100%; text-align: center;">Get Started</a>
+            </div>
+            <div class="pricing-card featured">
+                <div class="pricing-name">Professional</div>
+                <div class="pricing-price">$997<span>/month</span></div>
+                <ul class="pricing-features">
+                    <li>All 8 SEO Expert Agents</li>
+                    <li>Unlimited queries</li>
+                    <li>Full site audit reports</li>
+                    <li>Link building strategies</li>
+                    <li>Monthly strategy calls</li>
+                    <li>Priority support</li>
+                </ul>
+                <a href="#" class="cta-button" style="width: 100%; text-align: center;">Start Free Trial</a>
+            </div>
+            <div class="pricing-card">
+                <div class="pricing-name">Enterprise</div>
+                <div class="pricing-price">$2,997<span>/month</span></div>
+                <ul class="pricing-features">
+                    <li>Everything in Professional</li>
+                    <li>Custom agent training</li>
+                    <li>White-label reports</li>
+                    <li>API access</li>
+                    <li>Dedicated account manager</li>
+                    <li>Agency partnership</li>
+                </ul>
+                <a href="#" class="cta-button" style="width: 100%; text-align: center;">Contact Sales</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Proof -->
+    <section class="section">
+        <h2 class="section-title">What Our Clients Say</h2>
+        <div class="testimonial-grid">
+            <div class="testimonial-card">
+                <p class="testimonial-text">"Finally, SEO advice I can actually implement. The Technical SEO agent found issues my agency missed for 6 months."</p>
+                <p class="testimonial-author">— Sarah K., E-commerce Owner</p>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-text">"The keyword research agent saved me $500/month on Ahrefs. It gives me exactly what I need without the overwhelm."</p>
+                <p class="testimonial-author">— Mike R., Content Creator</p>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-text">"We went from page 3 to position 2 in 8 weeks following the link building strategies. ROI was 10x the investment."</p>
+                <p class="testimonial-author">— James T., SaaS Founder</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <div style="max-width: 700px; margin: 0 auto;">
+            <div class="faq-item">
+                <div class="faq-question">How are these agents different from ChatGPT?</div>
+                <div class="faq-answer">Our agents are trained on 3,000+ hours of specific SEO content from the world's top experts. They don't just know SEO theory—they know the exact frameworks and tactics that work in 2026.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Do I still need SEO tools like Ahrefs?</div>
+                <div class="faq-answer">For data, yes. But our agents tell you exactly what to DO with that data. Think of them as your SEO strategist, not your data source.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">How quickly will I see results?</div>
+                <div class="faq-answer">SEO takes time, but our agents help you focus on high-impact activities. Most clients see measurable improvements within 4-8 weeks.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Is there a money-back guarantee?</div>
+                <div class="faq-answer">Yes! 30-day money-back guarantee. If the agents don't improve your SEO strategy, we'll refund every penny.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="cta-section">
+        <h2>Ready to Dominate Search Results?</h2>
+        <p>Join hundreds of businesses using AI-powered SEO to outrank their competition.</p>
+        <a href="#pricing" class="cta-button-white">Get SEO Expert Agents →</a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Divine Success Flow. All rights reserved.</p>
+        <p style="margin-top: 0.5rem;">🔍 SEO Expert Agents — Powered by Divine Teams</p>
+    </footer>
+</body>
+</html>
